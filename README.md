@@ -1,26 +1,27 @@
-# Sarkpont – bemutató hírportál
+# Sarkpont 2.0 – statikus hírportál bemutató
 
-Statikus HTML/CSS/JavaScript alapú, mobilbarát demonstrációs hírportál. A cikkek **mintatartalmak**, nem valódi hírek.
+Klasszikus és modern stílusú, sötétkék–zöld–fehér–fekete, mobilbarát statikus oldal. Nincs szükség npm-re, Node.js-re, adatbázisra vagy build lépésre.
 
-## Telepítés GitHubra
+## Fájlok
+- `index.html` – címlap, keresés, rovatok, cikkajánlók
+- `cikk.html` – cikkoldal sablon
+- `articles.js` – három demonstrációs cikk szövege és megjelenítése
+- `style.css` – teljes arculat és mobilos megjelenés
+- `script.js` – menü, keresés, rovat-szűrés, dátum
 
-1. Hozz létre egy GitHub repositoryt (például `sarkpont`).
-2. Töltsd fel a **ZIP-ben található fájlokat** a repository gyökérkönyvtárába (`index.html`, `cikk.html`, `style.css`, `script.js`, `articles.js`). Ne a ZIP-fájlt töltsd fel!
-3. GitHubon: `Add file` → `Upload files` → `Commit changes`.
+## GitHubra frissítés
+1. A ZIP-et csomagold ki.
+2. A GitHub Desktopban nyisd meg a már meglévő `Forhex/sarkpont` repository helyi mappáját: Repository → Show in Explorer.
+3. Az öt fájlt (`index.html`, `cikk.html`, `articles.js`, `style.css`, `script.js`) és a README-t másold közvetlenül a repository főkönyvtárába, a régi fájlokat felülírva. Ne hozz létre új `sarkpont-2` almappát.
+4. GitHub Desktop: Commit to main → Push origin.
+5. Cloudflare Workers & Pages → sarkpont → Deployments: ellenőrizd, hogy elindult-e az új deployment. GitHub-integráció esetén automatikus lehet; manuális telepítésnél külön új deployment szükséges.
+6. Frissítsd az oldalt Ctrl+F5 billentyűvel.
 
-## Cloudflare Pages közzététel
-
-1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** (a felület elnevezése változhat).
-2. Engedélyezd a GitHub-kapcsolatot, válaszd ki a `sarkpont` repositoryt.
-3. Framework preset: **None**. Build command: **üresen hagyni**. Build output directory: **/** (vagy a felületen `.`).
-4. Deploy. Néhány perc után kapsz egy `*.pages.dev` címet.
-
-## Cikkek szerkesztése
-
-Az `articles.js` fájlban találod a három demonstrációs cikk szövegét. A kezdőoldali cikkajánlók az `index.html` fájlban találhatók. Ez egy első, egyszerű verzió; később Astro és szerkesztőségi adminfelület is hozzáadható.
+## Új cikk
+Az `articles.js` `articles` objektumában adj hozzá új azonosítót, címet, kategóriát, összefoglalót és body HTML-t. A címlapon az `index.html` fájlban hozz létre hozzá linket `cikk.html?id=azonosito` formában. A cikkek jelenleg demonstrációs mintaszövegek, nem ellenőrzött hírek.
 
 ## Megjegyzések
-
-- A Google Fonts betöltéséhez internetkapcsolat szükséges; hiányában rendszerbetűtípusokat használ.
-- Az oldal nem tartalmaz valódi kapcsolatfelvételi űrlapot, analitikát vagy szerkesztőségi bejelentkezést.
-- Közzététel előtt a mintacikkeket valós, ellenőrzött tartalomra kell cserélni.
+- A keresés és szűrés csak a címlapon felsorolt három cikkre működik.
+- A felület nem tartalmaz valódi adminisztrációt, belépést vagy hírlevélküldést.
+- A rovatok egyelőre a létező mintacikkeket szűrik; nincsenek külön rovatoldalak.
+- Éles hírszolgáltatás előtt szükséges impresszum, adatkezelési tájékoztató (ha releváns), szerkesztőségi szabályzat, valódi forrásellenőrzés és megfelelő képhasználati jogok.
