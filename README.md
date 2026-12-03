@@ -1,27 +1,31 @@
-# Sarkpont 2.0 – statikus hírportál bemutató
+# Sarkpont 3.0 – cikkszerkesztő
 
-Klasszikus és modern stílusú, sötétkék–zöld–fehér–fekete, mobilbarát statikus oldal. Nincs szükség npm-re, Node.js-re, adatbázisra vagy build lépésre.
+## Telepítés
+1. Másold az összes fájlt a `Forhex/sarkpont` GitHub-repository gyökerébe (a korábbi fájlokat írd felül).
+2. A Cloudflare Workers-projektet telepítsd újra, ha a GitHub commit nem indít automatikus deploymentet.
+3. Nyisd meg a `https://<saját-címed>/admin.html` címet.
 
-## Fájlok
-- `index.html` – címlap, keresés, rovatok, cikkajánlók
-- `cikk.html` – cikkoldal sablon
-- `articles.js` – három demonstrációs cikk szövege és megjelenítése
-- `style.css` – teljes arculat és mobilos megjelenés
-- `script.js` – menü, keresés, rovat-szűrés, dátum
+## GitHub token
+A szerkesztő közvetlenül a GitHub API-n keresztül frissíti az `articles.json` fájlt. Ehhez GitHub **fine-grained personal access token** szükséges:
+- Resource owner: a `Forhex` fiók.
+- Repository access: **Only select repositories** → `sarkpont`.
+- Repository permissions → **Contents: Read and write**.
+- Rövid lejárati idő javasolt; a tokent senkinek ne küldd el.
+- A token a szerkesztő memóriájában marad, az oldal nem menti `localStorage`-ba. A piszkozatot viszont helyben menti.
 
-## GitHubra frissítés
-1. A ZIP-et csomagold ki.
-2. A GitHub Desktopban nyisd meg a már meglévő `Forhex/sarkpont` repository helyi mappáját: Repository → Show in Explorer.
-3. Az öt fájlt (`index.html`, `cikk.html`, `articles.js`, `style.css`, `script.js`) és a README-t másold közvetlenül a repository főkönyvtárába, a régi fájlokat felülírva. Ne hozz létre új `sarkpont-2` almappát.
-4. GitHub Desktop: Commit to main → Push origin.
-5. Cloudflare Workers & Pages → sarkpont → Deployments: ellenőrizd, hogy elindult-e az új deployment. GitHub-integráció esetén automatikus lehet; manuális telepítésnél külön új deployment szükséges.
-6. Frissítsd az oldalt Ctrl+F5 billentyűvel.
+Ez a prototípus **nem valódi, szerveroldali bejelentkezési rendszer**. Az `admin.html` nyilvánosan megnyitható, de érvényes GitHub token nélkül nem tud a repositoryba írni. Ne használj általános vagy túl széles jogosultságú tokent.
 
-## Új cikk
-Az `articles.js` `articles` objektumában adj hozzá új azonosítót, címet, kategóriát, összefoglalót és body HTML-t. A címlapon az `index.html` fájlban hozz létre hozzá linket `cikk.html?id=azonosito` formában. A cikkek jelenleg demonstrációs mintaszövegek, nem ellenőrzött hírek.
+## Publikálás
+1. A szerkesztőben add meg a tokent, kattints a kapcsolódásra.
+2. Írd meg a cikket, válaszd a `Közzétéve` állapotot.
+3. Kattints a `Mentés a GitHubra` gombra. A repository `articles.json` fájlja frissül.
+4. A Cloudflare-en az új deployment után jelenik meg a cikk. **Ha a Cloudflare projekted manuálisan telepített, a GitHub commit önmagában nem frissíti az éles oldalt.** Ilyenkor újra kell telepítened a projektet, vagy később Git-integrációt kell beállítanod.
 
-## Megjegyzések
-- A keresés és szűrés csak a címlapon felsorolt három cikkre működik.
-- A felület nem tartalmaz valódi adminisztrációt, belépést vagy hírlevélküldést.
-- A rovatok egyelőre a létező mintacikkeket szűrik; nincsenek külön rovatoldalak.
-- Éles hírszolgáltatás előtt szükséges impresszum, adatkezelési tájékoztató (ha releváns), szerkesztőségi szabályzat, valódi forrásellenőrzés és megfelelő képhasználati jogok.
+A cikkoldalak `cikk.html?id=<azonosító>` címen nyílnak meg. A nyilvános repository miatt az admin nem engedi a piszkozat GitHubra mentését: az ilyen szöveg máskülönben a JSON-adatfájlból elolvasható lenne. A piszkozatot csak helyben tárold.
+
+## Korlátok
+- Az admin egyszerű, egyfős szerkesztő, nem többfelhasználós CMS.
+- A képek HTTPS URL-ként adhatók meg, külön képfeltöltés még nincs.
+- A címlap a dinamikus cikklistát használja, de a régi, statikus oldalsó ajánlók demonstrációs elemek maradtak.
+- A statikus site `articles.json` fájlját a Cloudflare-deployment során kell frissíteni.
+- A projekt fejlesztői prototípus, éles médiavállalathoz később hitelesítés, jogosultságkezelés, biztonsági felülvizsgálat és tartalomkezelő szükséges.
