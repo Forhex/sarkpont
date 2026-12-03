@@ -1,0 +1,1 @@
+const d=new Date();const opts={year:'numeric',month:'long',day:'numeric'};document.querySelectorAll('#today').forEach(x=>x.textContent=d.toLocaleDateString('hu-HU',opts));document.querySelectorAll('#year').forEach(x=>x.textContent=d.getFullYear());
