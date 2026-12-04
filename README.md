@@ -1,31 +1,23 @@
-# Sarkpont 3.0 – cikkszerkesztő
+# Sarkpont 4.0
+
+Statikus hírportál és böngészőből használható egyfős szerkesztő. GitHub Contents API-n keresztül publikál; a Cloudflare deploy ettől külön lépés lehet.
 
 ## Telepítés
-1. Másold az összes fájlt a `Forhex/sarkpont` GitHub-repository gyökerébe (a korábbi fájlokat írd felül).
-2. A Cloudflare Workers-projektet telepítsd újra, ha a GitHub commit nem indít automatikus deploymentet.
-3. Nyisd meg a `https://<saját-címed>/admin.html` címet.
 
-## GitHub token
-A szerkesztő közvetlenül a GitHub API-n keresztül frissíti az `articles.json` fájlt. Ehhez GitHub **fine-grained personal access token** szükséges:
-- Resource owner: a `Forhex` fiók.
-- Repository access: **Only select repositories** → `sarkpont`.
-- Repository permissions → **Contents: Read and write**.
-- Rövid lejárati idő javasolt; a tokent senkinek ne küldd el.
-- A token a szerkesztő memóriájában marad, az oldal nem menti `localStorage`-ba. A piszkozatot viszont helyben menti.
+A ZIP-ben lévő fájlokat a `Forhex/sarkpont` repository **gyökerébe** kell másolni (nem külön `sarkpont-4` mappába). A meglévő fájlokat cseréld le, és töltsd fel az új `ads.json`, `ads.js` fájlokat is. Ha a GitHub webes feltöltője nem enged felülírni, szerkeszd a fájlokat külön vagy használj GitHub Desktopot. Ellenőrizd a Cloudflare telepítést.
 
-Ez a prototípus **nem valódi, szerveroldali bejelentkezési rendszer**. Az `admin.html` nyilvánosan megnyitható, de érvényes GitHub token nélkül nem tud a repositoryba írni. Ne használj általános vagy túl széles jogosultságú tokent.
+## Admin
 
-## Publikálás
-1. A szerkesztőben add meg a tokent, kattints a kapcsolódásra.
-2. Írd meg a cikket, válaszd a `Közzétéve` állapotot.
-3. Kattints a `Mentés a GitHubra` gombra. A repository `articles.json` fájlja frissül.
-4. A Cloudflare-en az új deployment után jelenik meg a cikk. **Ha a Cloudflare projekted manuálisan telepített, a GitHub commit önmagában nem frissíti az éles oldalt.** Ilyenkor újra kell telepítened a projektet, vagy később Git-integrációt kell beállítanod.
+`/admin.html` — repository: `Forhex/sarkpont`; fine-grained GitHub PAT: kizárólag erre a repositoryra Contents Read and write. A token csak a böngésző memóriájában van; ne oszd meg, és nyilvános gépen ne használd. A nyilvános admin URL nem hitelesített belépés: a jogosultságot a GitHub token adja. Éles többfelhasználós CMS-hez szerveroldali autentikáció szükséges.
 
-A cikkoldalak `cikk.html?id=<azonosító>` címen nyílnak meg. A nyilvános repository miatt az admin nem engedi a piszkozat GitHubra mentését: az ilyen szöveg máskülönben a JSON-adatfájlból elolvasható lenne. A piszkozatot csak helyben tárold.
+A cikkek `articles.json`-ban, a hirdetések `ads.json`-ban vannak. A képek `media/` alá kerülnek GitHub API-val (max. 4 MB; JPG/PNG/WebP/GIF). A Markdown szerkesztő támogatja a `**félkövér**`, `*dőlt*`, `## alcím`, `[szöveg](https://...)` és `![képaláírás](https://...)` formátumokat. A megjelenítő a szöveget HTML-escape-eli és csak korlátozott formázást enged.
+
+Piszkozatot csak a helyi böngészőben tárolunk, mert a GitHub repository nyilvános. A helyi tárolás nem biztonságos hosszú távú mentés; rendszeresen készíts JSON biztonsági másolatot. Törölt cikk és hirdetés a Git történetében megmaradhat. Több egyidejű szerkesztő esetén SHA-konfliktus léphet fel: csatlakozz újra, mielőtt újra mentenél.
+
+## Hirdetések
+
+Saját banner: képfeltöltés, HTTPS céloldal, elhelyezés (főoldal / cikkoldal), aktív/inaktív kapcsoló. A megjelenő bannerek HIRDETÉS címkét kapnak. AdSense **nincs integrálva**, az külön későbbi feladat. Reklámok élesítése előtt adatvédelmi és sütikezelési megfelelés, hirdetői szerződés és egyéb jogi követelmények felülvizsgálata szükséges. Csak jogszerűen használható képeket tölts fel.
 
 ## Korlátok
-- Az admin egyszerű, egyfős szerkesztő, nem többfelhasználós CMS.
-- A képek HTTPS URL-ként adhatók meg, külön képfeltöltés még nincs.
-- A címlap a dinamikus cikklistát használja, de a régi, statikus oldalsó ajánlók demonstrációs elemek maradtak.
-- A statikus site `articles.json` fájlját a Cloudflare-deployment során kell frissíteni.
-- A projekt fejlesztői prototípus, éles médiavállalathoz később hitelesítés, jogosultságkezelés, biztonsági felülvizsgálat és tartalomkezelő szükséges.
+
+A GitHubon tárolt képek publikusak; ne tölts fel titkos vagy szerzői jogilag nem engedélyezett tartalmat. A GitHub raw kép URL-ek nem professzionális képtár/CDN-helyettesítők; nagyobb forgalomnál Cloudflare R2/Images ajánlott. A GitHubra mentés nem garantálja az automatikus Cloudflare deployt.
