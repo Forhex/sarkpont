@@ -2,3 +2,5 @@
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}.toolbar button{padding:8px 11px}.upload{margin:18px 0;padding:16px;background:#f1f7f5;border:1px solid #d4e5df;border-radius:9px}.danger{color:#a12727;border-color:#e0b7b7}#uploadStatus,#adStatus{font-weight:600;white-space:pre-wrap}#previewContent img{max-width:100%;height:auto}#previewContent figure{text-align:center;margin:24px 0}#previewContent figcaption{font-size:13px;color:#52666c}
 .featured-option{display:flex!important;align-items:center;gap:10px;padding:12px;background:#edf7f3;border:1px solid #b8d7ca;border-radius:6px;margin:12px 0}.featured-option input{width:auto!important;flex:0 0 auto}
+/* Sarkpont 6.0 */
+#editorialPanel,#categoryPanel{border-top:4px solid #176b50}#editorialPanel .row{margin-bottom:4px}.story-picker,.duration-picker{min-width:0}#homepageStatus,#sectionsStatus{font-weight:600;white-space:pre-wrap}

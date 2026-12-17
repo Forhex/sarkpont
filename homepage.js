@@ -1,1 +1,32 @@
-(async()=>{try{const items=SP.published(await SP.get());const grid=document.getElementById('cardGrid');if(!grid)return;grid.innerHTML=items.map((a,i)=>`<a class="article-card" data-category="${SP.escape(a.category)}" data-search="${SP.escape([a.title,a.dek,a.category,a.body,a.author].join(' '))}" href="cikk.html?id=${encodeURIComponent(a.id)}"><div class="card-visual ${['visual-one','visual-two','visual-three'][i%3]}">${a.image&&SP.safeUrl(a.image)?`<img src="${SP.escape(SP.safeUrl(a.image))}" alt="" loading="lazy">`:`<span class="visual-index">${String(i+1).padStart(2,'0')} / ${SP.escape(a.category.toUpperCase())}</span><span class="visual-shape">S</span>`}</div><div class="card-content"><span class="eyebrow">${SP.escape(a.category)} · ${SP.escape(a.type||'Cikk')}</span><h3>${SP.escape(a.title)}</h3><p>${SP.escape(a.dek)}</p><span class="card-link">TOVÁBB OLVASOM ↗</span></div></a>`).join('');const f=items.find(a=>a.featured) || items[0];if(f){const title=document.querySelector('.feature-copy h1 a'),desc=document.querySelector('.feature-copy p'),link=document.querySelector('.feature-art'),eyebrow=document.querySelector('.feature-copy .eyebrow');if(title){title.textContent=f.title;title.href='cikk.html?id='+encodeURIComponent(f.id)}if(desc)desc.textContent=f.dek;if(link){link.href='cikk.html?id='+encodeURIComponent(f.id);if(f.image&&SP.safeUrl(f.image)){link.style.backgroundImage='linear-gradient(90deg,rgba(8,28,40,.72),rgba(8,28,40,.4)),url("'+SP.safeUrl(f.image).replace(/"/g,'%22')+'")';link.style.backgroundSize='cover';link.style.backgroundPosition='center'}}if(eyebrow)eyebrow.textContent=f.category+' / KIEMELT CIKK'}const side=document.querySelectorAll('.aside-story');items.filter(a=>a.id!==f?.id).slice(0,side.length).forEach((a,i)=>{side[i].href='cikk.html?id='+encodeURIComponent(a.id);side[i].querySelector('h3').textContent=a.title;side[i].querySelector('.eyebrow').textContent=a.category+' / '+(a.type||'Cikk')});document.dispatchEvent(new Event('sarkpont:articles-ready'))}catch(e){console.error(e);const grid=document.getElementById('cardGrid');if(grid)grid.textContent='A cikklista jelenleg nem tölthető be.'}})();
+(async()=>{
+const grid=document.getElementById('cardGrid');if(!grid)return;
+try{
+ const [all,sections,home]=await Promise.all([SP.get(),SP.sections(),SP.homepage()]);
+ const items=SP.published(all);const now=Date.now();
+ const byId=id=>items.find(a=>a.id===id);
+ const live=slot=>SP.active(slot,now)&&byId(slot.id)?byId(slot.id):null;
+ const list=items.map((a,i)=>`<a class="article-card" data-category="${SP.escape(a.category)}" data-subcategory="${SP.escape(a.subcategory||'')}" data-search="${SP.escape([a.title,a.dek,a.category,a.subcategory||'',a.body,a.author,SP.tagList(a).join(' ')].join(' '))}" href="cikk.html?id=${encodeURIComponent(a.id)}"><div class="card-visual ${['visual-one','visual-two','visual-three'][i%3]}">${a.image&&SP.safeUrl(a.image)?`<img src="${SP.escape(SP.safeUrl(a.image))}" alt="" loading="lazy">`:`<span class="visual-index">${String(i+1).padStart(2,'0')} / ${SP.escape(a.category.toUpperCase())}</span><span class="visual-shape">S</span>`}</div><div class="card-content"><span class="eyebrow">${SP.escape(a.category)}${a.subcategory?' / '+SP.escape(a.subcategory):''} · ${SP.escape(a.type||'Cikk')}</span><h3>${SP.escape(a.title)}</h3><p>${SP.escape(a.dek)}</p><span class="card-link">TOVÁBB OLVASOM ↗</span></div></a>`).join('');
+ grid.innerHTML=list;
+ const chosenLead=live(home.lead), lead=chosenLead||items[0];
+ const feature=document.querySelector('.feature');
+ if(!lead){if(feature)feature.hidden=true;}
+ else {
+  const title=document.querySelector('.feature-copy h1 a'),desc=document.querySelector('.feature-copy p'),art=document.querySelector('.feature-art'),eye=document.querySelector('.feature-copy .eyebrow'),badge=document.getElementById('leadBadge');
+  if(title){title.textContent=lead.title;title.href='cikk.html?id='+encodeURIComponent(lead.id)}
+  if(desc)desc.textContent=lead.dek||'';
+  if(art){art.href='cikk.html?id='+encodeURIComponent(lead.id);const at=art.querySelector('.art-title'),abt=art.querySelector('.art-bottom'),atop=art.querySelector('.art-top');if(at)at.textContent=lead.title;if(abt)abt.textContent=lead.dek||'';if(atop)atop.textContent=lead.category+(lead.subcategory?' / '+lead.subcategory:'');if(lead.image&&SP.safeUrl(lead.image)){art.style.backgroundImage='linear-gradient(90deg,rgba(8,28,40,.72),rgba(8,28,40,.35)),url("'+SP.safeUrl(lead.image).replace(/"/g,'%22')+'")';art.style.backgroundSize='cover';art.style.backgroundPosition='center';art.querySelectorAll('.art-title,.art-top,.art-bottom,.art-circle,.art-grid').forEach(x=>x.hidden=true)}}
+  if(eye)eye.textContent=lead.category+(lead.subcategory?' / '+lead.subcategory:'');
+  if(badge){badge.hidden=!chosenLead;badge.textContent='★ KIEMELT HÍR';}
+ }
+ const configured=Array.isArray(home.focus)?home.focus:[];
+ const focused=configured.map(live).filter(Boolean).filter(a=>a.id!==chosenLead?.id).slice(0,3);
+ // If all focus positions have expired or are unassigned, show current headlines without a special highlight label.
+ const sideItems=focused.length?focused:items.filter(a=>a.id!==lead?.id).slice(0,3);
+ const sidebar=document.querySelector('.sidebar');const heading=sidebar?.querySelector('.aside-heading');
+ if(heading){heading.querySelector('span').textContent=`01 — ${String(sideItems.length).padStart(2,'0')}`;heading.insertAdjacentHTML('afterend',sideItems.map((a,i)=>`<a class="aside-story" href="cikk.html?id=${encodeURIComponent(a.id)}"><span class="aside-number">${String(i+1).padStart(2,'0')}</span><div><span class="eyebrow">${SP.escape(a.category)}${a.subcategory?' / '+SP.escape(a.subcategory):''}</span><h3>${SP.escape(a.title)}</h3><span class="aside-more">Cikk olvasása ↗</span></div></a>`).join(''))}
+ const breaking=live(home.breaking), strip=document.getElementById('breakingStrip'),breakLink=document.getElementById('breakingLink');
+ if(strip&&breakLink&&breaking){strip.hidden=false;breakLink.href='cikk.html?id='+encodeURIComponent(breaking.id);breakLink.textContent='RENDKÍVÜLI HÍR · '+breaking.title}
+ // Propagate published categories + admin-managed subcategories to the browsing UI.
+ window.SARKPONT_READY={sections,items};document.dispatchEvent(new CustomEvent('sarkpont:articles-ready',{detail:window.SARKPONT_READY}));
+}catch(e){console.error(e);grid.textContent='A cikklista jelenleg nem tölthető be.'}
+})();

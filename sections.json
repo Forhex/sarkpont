@@ -1,0 +1,50 @@
+{
+  "Itthon": [
+    "Belpolitika",
+    "Oktatás",
+    "Egészségügy",
+    "Közlekedés",
+    "Társadalom",
+    "Önkormányzatok"
+  ],
+  "Külföld": [
+    "USA",
+    "Kína",
+    "Európai Unió",
+    "Oroszország",
+    "Közel-Kelet",
+    "Világpolitika"
+  ],
+  "Hit és tudomány": [
+    "Fizika",
+    "Kémia",
+    "Biológia",
+    "Orvostudomány",
+    "Vallás",
+    "Filozófia",
+    "Hit és tudomány párbeszéde"
+  ],
+  "Gazdaság": [
+    "Magyar gazdaság",
+    "Világgazdaság",
+    "Pénzügyek",
+    "Energetika",
+    "Technológia",
+    "Vállalatok"
+  ],
+  "Vélemény": [
+    "Publicisztika",
+    "Elemzés",
+    "Interjú",
+    "Vita",
+    "Olvasói vélemény"
+  ],
+  "Trash": [
+    "Celebek",
+    "Internet",
+    "Mémek",
+    "Bulvár",
+    "Abszurd hírek",
+    "Szórakozás"
+  ]
+}
