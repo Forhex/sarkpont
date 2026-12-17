@@ -1,5 +1,21 @@
 [
   {
+    "title": "Próba 2",
+    "category": "Itthon",
+    "type": "Hír",
+    "author": "Próba Áron",
+    "date": "2026-12-17",
+    "dek": "Próbálkozások",
+    "image": "https://www.shutterstock.com/image-vector/grunge-green-beta-version-word-260nw-2812757375.jpg",
+    "body": "Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba Próba",
+    "status": "published",
+    "id": "proba-2",
+    "demo": false,
+    "subcategory": "",
+    "tags": [],
+    "featured": false
+  },
+  {
     "title": "Próba",
     "category": "Itthon",
     "type": "Hír",
