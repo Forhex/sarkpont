@@ -44,20 +44,6 @@
     "featured": false
   },
   {
-    "id": "adat",
-    "category": "Tudomány",
-    "type": "Módszertan",
-    "title": "Adatok, összefüggések, következtetések",
-    "dek": "Hogyan értelmezzünk kritikusan statisztikákat?",
-    "author": "Sarkpont – mintacikk",
-    "date": "2026-12-03",
-    "status": "published",
-    "demo": true,
-    "image": "",
-    "body": "Az adatok értelmezéséhez ismernünk kell a mérés módját.\n\n## Korreláció és okság\n\nKét jelenség együttjárása önmagában nem bizonyít oksági kapcsolatot.",
-    "featured": false
-  },
-  {
     "id": "misszio",
     "category": "Szerkesztőség",
     "type": "Rólunk",
