@@ -20,14 +20,16 @@
     "Kémia",
     "Biológia",
     "Orvostudomány",
-    "Hit",
-    "Filozófia"
+    "Vallás",
+    "Filozófia",
+    "Hit és tudomány párbeszéde"
   ],
   "Gazdaság": [
     "Magyar gazdaság",
     "Világgazdaság",
     "Pénzügyek",
     "Energetika",
+    "Technológia",
     "Vállalatok"
   ],
   "Vélemény": [

@@ -1,4 +1,4 @@
-# SARKPONT 6.0 – telepítési útmutató
+# SARKPONT 6.1 – telepítési útmutató (6.0-ra épül)
 
 Ez a csomag a Sarkpont 5.0-s kódjára épül, és MEGŐRZI a korábbi hirdetés- és cikkfeltöltési logikát.
 
@@ -37,3 +37,33 @@ Ez a csomag a Sarkpont 5.0-s kódjára épül, és MEGŐRZI a korábbi hirdetés
 - Az új tartalom/kiemelés a GitHubra mentés után csak akkor látszik az éles weboldalon, ha a Cloudflare-en sikeresen települ a commit. Ellenőrizd a GitHub-integrációt és a Deployments fület.
 - Az idő lejáratakor az oldal **nem módosítja vissza** a GitHub JSON-adatokat; a megjelenítési szabály automatikusan érvényteleníti a régi kiemelést. A statikus oldal frissítése szükséges a már megnyitott böngészőlapokon.
 - Az új alrovat besorolása nem automatikus a régi cikkeknél; azokat egyenként lehet átsorolni.
+
+---
+
+## Sarkpont 6.1 – új adminfelület
+
+Az admin.html most külön GitHub-tokenes belépőképernyőt jelenít meg. Sikeres GitHub-adatbetöltés után a korábbi funkciók külön szerkesztőségi nézetekben érhetők el:
+
+- **Áttekintés:** publikált cikkek, a böngészőben mentett munkák, aktív címlapi helyek és hirdetések száma, gyorsműveletek.
+- **Cikkek:** a 6.0-s cikkszerkesztő, előnézet, képfeltöltés, közzététel, helyi és JSON-mentés; új, kb. egy másodperces késleltetéssel működő **automatikus helyi munkamentés**. A korábbi helyi munkák kiválaszthatók és visszatölthetők. A mentés a böngésző helyi tárhelyén történik; inkognitó vagy böngészőadat-törlés esetén elveszhet. Több gép között nem szinkronizálódik. A GitHubra csak a Közzétéve állapotú cikkek publikálhatók.
+- **Publikálás előtti ellenőrzés:** a kötelező mezők megléte és ajánlott szerkesztési elemek (kép, forráslink) jelzése. A források tényszerűségét és képhasználati jogokat ez nem ellenőrzi.
+- **Címlap / Rovatok / Hirdetések:** a 6.0-s kezelés változatlan.
+- **Médiatár:** a GitHub `media/` mappájának képeit listázza, fájlnév alapján szűri; egy kiválasztott kép borítóképnek vagy szövegközi képnek használható. Új képet a Cikkek oldalon tölthetsz fel. A képekhez tartozó jogi engedélyekről a szerkesztőnek kell gondoskodnia.
+- **Verziókövetés:** közvetlen hivatkozás a GitHub `articles.json` commit-előzményeire. Ez NEM teljes adminon belüli változat-visszaállítás; a visszaállítás a GitHubon végezhető.
+- **Kijelentkezés:** üríti a tokenmezőt és frissíti az adminoldalt. A helyi piszkozatokat nem törli.
+
+### Biztonsági modell és korlátok
+
+A token kizárólag az aktuális böngészőlap mezőjében/memóriájában marad, nem mentjük localStorage-ba, sessionStorage-ba vagy a weboldal kódjába. Az adminoldal HTML/JavaScript kódja továbbra is nyilvános, a GitHub jogosultságait a GitHub API ellenőrzi. Ez NEM szerveroldali autentikáció, és NEM többfelhasználós jogosultságrendszer. A sikeres belépés azt jelenti, hogy az adatok elérhetők; írási jogosultság csak az első mentéskor bizonyosodik be. Csak szűk jogosultságú, lejárattal rendelkező tokennel és megbízható gépen használd. Token kompromittálódásakor vond vissza a GitHubon.
+
+### Telepítés
+
+1. Készíts biztonsági másolatot a GitHub repositoryról.
+2. A ZIP-ben található fájlokat a repository **gyökerébe** másold fel, felülírva a korábbi kódfájlokat.
+3. Az `articles.json`, `ads.json` és `media/` mappa meglévő tartalmát **ne töröld / ne írd felül**; ezek nincsenek a frissítőcsomagban.
+4. Commit, majd ellenőrizd a Cloudflare tényleges telepítését.
+5. Nyisd meg az `admin.html` oldalt, jelentkezz be a korábbi fine-grained GitHub-tokeneddel.
+
+### Nem része a 6.1-nek
+
+Szerveroldali felhasználókezelés, több szerkesztő szerepkörei, külön privát szerveroldali piszkozatadatbázis, időzített publikálás, valódi olvasottsági statisztikai rendszer, automatikus képlicenc-ellenőrzés. Ezek későbbi, külön infrastruktúrát igénylő fejlesztések.

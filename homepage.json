@@ -1,18 +1,5 @@
 {
   "lead": null,
-  "focus": [
-    {
-      "id": "proba",
-      "start": "2026-12-17T16:44:06.774Z",
-      "expires": "2026-12-18T16:44:06.774Z",
-      "duration": "24"
-    },
-    {
-      "id": "proba-2",
-      "start": "2026-12-17T16:44:06.774Z",
-      "expires": "2026-12-18T16:44:06.774Z",
-      "duration": "24"
-    }
-  ],
+  "focus": [],
   "breaking": null
 }
