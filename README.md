@@ -1,25 +1,33 @@
-# Sarkpont 6.2 – márkanév- és LaTeX-frissítés
+# Sarkpont 6.3 – célzott katolikus mottó és tudományos hivatkozások
 
-A csomag a 6.1-es weboldalra és a **6.1.1-es címlapi javításra** épül.
+**Ez csak egy módosításcsomag a Sarkpont 6.2-höz, nem teljes weboldal.**
 
-## Újdonságok
-- A nyilvános fejléc, a címlap, a cikkoldal, a meta-leírás és a lábléc kísérleti/bemutató státuszra utaló feliratai lecserélve.
-- Új felső felirat: **TÉNYEK · ÖSSZEFÜGGÉSEK · PERSPEKTÍVÁK**.
-- Cikkekben KaTeX matematikai képletek: `\(E=mc^2\)` (szövegközi), `$$E=mc^2$$` vagy `\[E=mc^2\]` (külön sor).
-- A cikkszerkesztőben két képletbeszúró gomb, képletek megjelenítése az előnézetben és a nyilvános cikkoldalon.
-- Hosszú képleteknél vízszintes görgetés kisebb képernyőn.
-- Az előző 6.1.1-es lejáró kiemelt hírek / Fókuszban hibajavítása benne van.
+## Módosítások
+- Új nyilvános felső mottó: **KATOLIKUS SZELLEMISÉG · TUDOMÁNYOS IGÉNYESSÉG**. A korábbi mottó más előfordulásait a címlap és a cikkoldal láblécében is lecseréltük.
+- Új *Tudományos / szakmai cikk* mód az admin szerkesztőjében.
+- DOI-alapú Crossref-adatlekérés (ellenőrizendő), kézi forrásfelvitel és alap BibTeX-import.
+- Szövegközi `[@kulcs]` hivatkozások: automatikus számozás és kattintható forrásjegyzék a cikk végén.
+- Absztrakt, korlátok és tényleges lektor neve/ellenőrzési státusza; ábrák automatikus sorszámozása.
+- Az adatok az adott cikk `science` mezőjében tárolódnak az `articles.json` fájlban. A régi cikkek változatlanul megjelennek.
+- A helyi automatikus piszkozatmentés és visszatöltés a tudományos mezőket is kezeli.
 
 ## Telepítés
-1. Készíts biztonsági másolatot a jelenlegi repositoryról.
-2. A ZIP-ben lévő fájlokat töltsd fel a `Forhex/sarkpont` GitHub-repository **gyökérkönyvtárába**, cseréld a megegyező nevű fájlokat.
-3. Az új `math.js` fájlt is töltsd fel.
-4. A meglévő `articles.json`, `ads.json` és `media/` tartalmához **ne nyúlj**; ezeket a ZIP nem tartalmazza.
-5. A Cloudflare-telepítés után hard refresh (Ctrl+F5), majd tesztelj egy képletet az admin-előnézetben és az élő cikkoldalon.
+1. Készíts biztonsági másolatot a GitHub-repository aktuális állapotáról.
+2. A ZIP-ben lévő **nyolc** módosított vagy új kódfájlt másold a `Forhex/sarkpont` repository főkönyvtárába, a meglévő azonos nevű fájlokat felülírva.
+3. Az új `science.js` fájlt is töltsd fel ugyanide.
+4. **Ne módosítsd** a `homepage.json`, `sections.json`, `articles.json`, `ads.json` állományokat vagy a `media/` mappát; egyik sincs benne ebben a csomagban.
+5. Ellenőrizd a Cloudflare új telepítését; frissítsd az adminoldalt és a nyilvános oldalt `Ctrl+F5`-tel.
 
-## KaTeX és korlátok
-- A KaTeX CSS és JS HTTPS-en a jsDelivr CDN-ről töltődik be (pinned 0.16.22). Internet nélküli helyzetben a LaTeX nyers formában maradhat; a cikkek szövege nem vész el.
-- Nem teljes TeX-fordító; a `tikzpicture`, egyedi csomagok és komplex kereszthivatkozások nem támogatottak.
-- A korábbi cikkek automatikusan megmaradnak. Ha a `articles.json` fájlban kifejezetten `demo: true` mintacikkek vannak, a cikkoldal megtart egy archív figyelmeztetést, hogy ne tűnjön valódi hírtudósításnak.
-- A GitHub-token továbbra is csak a böngészőlap memóriájában marad.
-- A GitHub/Cloudflare éles környezetében történő teljes végponti tesztet telepítés után végezd el.
+## Használat
+1. Jelentkezz be az admin felületén a korábbi módon, nyiss egy cikket.
+2. Válaszd a *Tudományos / szakmai cikk* módot, adj meg absztraktot és a bizonytalanságokat.
+3. A hivatkozáskezelőben DOI alapján tölts be adatokat vagy add meg őket kézzel; rendelj a forráshoz pl. `lem1927` kulcsot, majd mentsd a forrást.
+4. A cikk szövegébe írd `[@lem1927]`, vagy kattints a „Beszúrás” gombra. A megjelenésben ebből [1] lesz.
+5. Előnézetben nézd meg a sorszámokat és a cikk végi „Hivatkozások” jegyzéket, majd publikálj.
+
+## Korlátok
+- A DOI-lekéréshez elérhető Crossref-szolgáltatás és böngészőből engedélyezett hálózati kapcsolat kell. Nem minden DOI szerepel a Crossrefben.
+- A BibTeX-import egyszerű rekordokra való; összetett zárójelek, több rekord és LaTeX-makrók kézi javítást igényelhetnek.
+- A program nem minősíti egy forrás minőségét, és nem végez valódi tudományos lektorálást. A szakmai ellenőrzés emberi feladat.
+- Ez a csomag nem tartalmaz backend hitelesítést vagy privát piszkozat-szinkronizálást.
+- Az éles Cloudflare telepítést külön kell kipróbálni.

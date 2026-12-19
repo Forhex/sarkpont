@@ -26,3 +26,12 @@ html[data-theme="dark"] .subnav-wrap{background:#19364a;border-color:#385e60}htm
 
 /* 6.2: hosszú matematikai egyenletek olvashatóak mobilon is */
 .math-block,.articlebody .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.45rem 0;overscroll-behavior-x:contain}.articlebody .katex{font-size:1.08em}.math-block .katex-display{margin:.65rem 0}
+
+/* Sarkpont 6.3 – szakirodalom és tudományos közlemények */
+.science-abstract,.science-limits,.science-review{margin:1.2rem 0;padding:1rem 1.15rem;border-left:3px solid #197b65;background:var(--card,#f3f6f7);border-radius:4px}
+.science-abstract h2,.science-limits h2,.science-bibliography h2{margin:.15rem 0 .6rem;font-size:1.2rem}
+.science-bibliography{border-top:1px solid var(--border,#bfc9ca);margin-top:2rem;padding-top:1rem;overflow-wrap:anywhere}
+.science-bibliography ol{padding-left:1.8rem}.science-bibliography li{margin:.7rem 0;line-height:1.6}
+.cite-ref{white-space:nowrap;font-size:.92em;vertical-align:baseline}
+.articlebody .science-figure{display:block;margin:1.5rem auto;max-width:100%;overflow:auto}
+.articlebody .science-figure img{max-width:100%;height:auto}.science-figure figcaption{font-size:.92em;line-height:1.55}
