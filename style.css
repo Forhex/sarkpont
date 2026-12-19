@@ -19,3 +19,7 @@
 html[data-theme="dark"] .subnav-wrap{background:#19364a;border-color:#385e60}html[data-theme="dark"] .subnav-inner a{color:#b4edcf}html[data-theme="dark"] .subnav-inner a:hover{background:#244a50}html[data-theme="dark"] .subfilter{background:var(--paper)}html[data-theme="dark"] .subfilter.active{background:#176b50}html[data-theme="dark"] .lead-badge{background:#174d42;color:#c5f6de}html[data-theme="dark"] .tag-chip{background:#254839;color:#d4f4e3}
 @media(max-width:850px){.nav-dropdown{min-width:170px}.nav-dropdown a{white-space:normal}}
 @media(max-width:600px){.navlinks .nav-group{display:block}.navlinks .nav-group>a{width:100%}.nav-group:hover .nav-dropdown,.nav-group:focus-within .nav-dropdown{display:flex}.nav-dropdown{position:static;display:flex;max-height:none;box-shadow:none;background:#18384b;padding:0 0 7px 15px}.nav-dropdown a{padding:9px 15px!important}.subnav-inner{gap:4px}}
+
+/* 6.1.1: nem hagyunk üres kiemelt helyet lejárat után. */
+.front-grid.no-lead{grid-template-columns:1fr}
+.aside-heading[hidden]{display:none!important}

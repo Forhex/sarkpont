@@ -1,0 +1,14 @@
+Sarkpont 6.1.1 – címlapi javítás
+
+A ZIP a 6.1-es változathoz tartozó célzott javítás. Három meglévő fájlt kell lecserélni: homepage.js, admin.js, style.css.
+
+1. A Fókuszban blokk most csak a szerkesztő által kijelölt, MÉG NEM LEJÁRT cikkeket tartalmazza; ha nincs ilyen, nem jelennek meg automatikus helyettesítő cikkek.
+2. A nagy kiemelt hír csak aktív kiemelési időn belül látszik; lejáratkor eltűnik, de a cikk a normál cikklistában megmarad.
+3. A rendkívüli hírsáv is eltűnik, ha az idő lejár.
+4. A következő lejáratnál a böngészőlap automatikusan újratölti a címlapot, így a már nyitott oldalon is érvényesül a változás.
+5. A lejárt kiemelés ugyanarra a cikkre mentve új kezdő/lejárati időt kap.
+6. A Fókuszban-pozíciók üres helyei megmaradnak a JSON-ban, így nem csúsznak el a beállítások a következő szerkesztésnél.
+
+Fontos: a homepage.json fájlt NEM tartalmazza a csomag, a meglévő beállításokat ne töröld. Ha a GitHubban a mentett homepage.json frissebb, mint amit a Cloudflare mutat, akkor Cloudflare Deployments alatt ellenőrizd a frissítést. Az idő lejárata a böngészőben működik; a GitHub JSON-ból nem törlődik automatikusan a lejárt slot.
+
+A ZIP fájljait a GitHub-repository gyökerébe töltsd fel, a három meglévő fájlt felülírva. A Cloudflare új sikeres telepítése után frissítsd az oldalt (Ctrl+F5).
