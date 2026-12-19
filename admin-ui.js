@@ -30,3 +30,6 @@ $('uploadCover').addEventListener('click',()=>setTimeout(triggerSave,500),false)
 document.addEventListener('sarkpont:admin-connected',e=>{signedIn=true;cache=e.detail;document.body.classList.add('authenticated');refreshDrafts();stats();checklist();navigate('overview');$('historyLink').href='https://github.com/'+$('repo').value.trim()+'/commits/main/articles.json';$('token').autocomplete='off';});
 document.addEventListener('sarkpont:admin-failed',()=>{signedIn=false;document.body.classList.remove('authenticated')});
 })();
+
+/* 6.2 LaTeX insertion buttons */
+(()=>{for(const button of document.querySelectorAll('[data-math-insert]')){button.addEventListener('click',()=>{const t=document.getElementById('body');if(!t)return;const start=t.selectionStart,end=t.selectionEnd;const selected=t.value.slice(start,end).trim()||'E=mc^2';const display=button.dataset.mathInsert==='display';const snippet=display?'\n\n$$\n'+selected+'\n$$\n\n':'\\('+selected+'\\)';t.setRangeText(snippet,start,end,'select');t.focus();t.dispatchEvent(new Event('input',{bubbles:true}))})}})();

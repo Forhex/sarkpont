@@ -23,3 +23,6 @@ html[data-theme="dark"] .subnav-wrap{background:#19364a;border-color:#385e60}htm
 /* 6.1.1: nem hagyunk üres kiemelt helyet lejárat után. */
 .front-grid.no-lead{grid-template-columns:1fr}
 .aside-heading[hidden]{display:none!important}
+
+/* 6.2: hosszú matematikai egyenletek olvashatóak mobilon is */
+.math-block,.articlebody .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.45rem 0;overscroll-behavior-x:contain}.articlebody .katex{font-size:1.08em}.math-block .katex-display{margin:.65rem 0}
