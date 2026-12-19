@@ -35,3 +35,14 @@ html[data-theme="dark"] .subnav-wrap{background:#19364a;border-color:#385e60}htm
 .cite-ref{white-space:nowrap;font-size:.92em;vertical-align:baseline}
 .articlebody .science-figure{display:block;margin:1.5rem auto;max-width:100%;overflow:auto}
 .articlebody .science-figure img{max-width:100%;height:auto}.science-figure figcaption{font-size:.92em;line-height:1.55}
+
+/* Sarkpont 6.4 – folyamatos címlapi cikkfolyam, kompakt rovatoldalak */
+body.category-view .articles-section,body.search-view .articles-section{padding-top:14px}
+body.home-view .articles-section{padding-top:30px}
+body.category-view .edition,body.search-view .edition{margin-bottom:10px}
+.front-grid[hidden],.load-more-wrap[hidden]{display:none!important}
+.load-more-wrap{text-align:center;margin:28px 0 0}
+.load-more{background:var(--navy);color:#fff;border:1px solid var(--navy);font-size:12px;letter-spacing:.5px;font-weight:700;padding:14px 28px;border-radius:4px;transition:opacity .15s}
+.load-more:hover,.load-more:focus-visible{opacity:.82}
+html[data-theme="dark"] .load-more{background:#1b6557;border-color:#1b6557;color:#fff}
+@media(max-width:600px){body.category-view .articles-section,body.search-view .articles-section{padding-top:8px}body.home-view .articles-section{padding-top:22px}}
