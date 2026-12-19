@@ -1,5 +1,21 @@
 [
   {
+    "title": "Próba 3",
+    "category": "Itthon",
+    "type": "Hír",
+    "author": "Próba Áron",
+    "date": "2026-12-19",
+    "dek": "Próbálkozások",
+    "image": "",
+    "body": "Próba próba",
+    "status": "published",
+    "id": "proba-3",
+    "demo": false,
+    "subcategory": "Belpolitika",
+    "tags": [],
+    "featured": false
+  },
+  {
     "title": "Próba 2",
     "category": "Itthon",
     "type": "Hír",
