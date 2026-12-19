@@ -1,5 +1,29 @@
 {
-  "lead": null,
-  "focus": [],
+  "lead": {
+    "id": "proba-3",
+    "start": "2026-12-19T10:25:28.094Z",
+    "expires": "2026-12-20T10:25:28.094Z",
+    "duration": "24"
+  },
+  "focus": [
+    {
+      "id": "proba-2",
+      "start": "2026-12-19T10:25:28.094Z",
+      "expires": "2026-12-20T10:25:28.094Z",
+      "duration": "24"
+    },
+    {
+      "id": "proba",
+      "start": "2026-12-19T10:25:28.094Z",
+      "expires": "2026-12-20T10:25:28.094Z",
+      "duration": "24"
+    },
+    {
+      "id": "media",
+      "start": "2026-12-19T10:25:28.094Z",
+      "expires": "2026-12-20T10:25:28.094Z",
+      "duration": "24"
+    }
+  ],
   "breaking": null
 }
